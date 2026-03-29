@@ -3,7 +3,8 @@
 ## Running Apotropaios
 
 ```bash
-sudo ./apotropaios.sh                           # Interactive menu (default)
+sudo ./apotropaios.sh --interactive                  # Interactive menu (preferred)
+sudo ./apotropaios.sh                                # Interactive menu (backward compatible)
 sudo ./apotropaios.sh [OPTIONS] COMMAND [ARGS]   # CLI mode
 ```
 
@@ -26,7 +27,7 @@ The menu system provides numbered options with guided wizards for complex operat
 | # | Menu | Description |
 |---|------|-------------|
 | 1 | Firewall Management | Select backend, start/stop, status, reload, reset, list rules |
-| 2 | Rule Management | Create (with wizard), list Apotropaios rules, list system rules, remove, activate/deactivate, import/export, expiry watcher |
+| 2 | Rule Management | Create (with wizard + cancel support), list Apotropaios rules, list system rules, remove, activate/deactivate, import/export, expiry watcher |
 | 3 | Quick Actions | Block all traffic, allow all traffic |
 | 4 | Backup & Recovery | Create backup, list, restore, immutable snapshots |
 | 5 | System Information | OS details, all firewall statuses, framework info |
@@ -36,13 +37,13 @@ The menu system provides numbered options with guided wizards for complex operat
 
 ### Rule Creation Wizard (Menu 2 > Option 1)
 
-The wizard walks through 5 steps:
+The wizard walks through 5 steps. **Type `q`, `quit`, `cancel`, or `back` at any prompt to abort without applying the rule.** No partial rules are created — cancellation is clean at every step across all 5 backends.
 
 1. **Select backend** — Choose which firewall tool to use (iptables, nftables, firewalld, ufw, ipset)
-2. **Common parameters** — Direction, protocol, source/dest IP, ports, action, interface
+2. **Common parameters** — Direction, protocol, source/dest IP, ports, action, interface, connection state, rate limit, log options
 3. **Backend-specific options** — Zone (firewalld), set name/type (ipset), table/family (nftables), table/chain (iptables)
 4. **Duration** — Permanent or temporary with TTL
-5. **Confirmation** — Review summary and apply
+5. **Confirmation** — Review summary and apply (or decline)
 
 ### Rule Expiry Watcher (Menu 2 > Option 10)
 
@@ -131,7 +132,7 @@ sudo ./apotropaios.sh update iptables   # Update a firewall
 
 ## Temporary Rules
 
-Temporary rules are automatically deactivated after their TTL expires.
+Temporary rules are automatically deactivated when their TTL expires. In interactive mode, a background monitor checks every 30 seconds and deactivates expired rules without manual intervention. Proactive terminal alerts appear when a rule is within 10 minutes of expiring.
 
 ```bash
 # Block an IP for 30 minutes
