@@ -495,7 +495,7 @@ apotropaios/
 │   ├── install/                    # Layer 4: Orchestration (install)
 │   │   └── installer.sh            #   Package install/update/configure
 │   └── menu/                       # Layer 5: UI
-│       └── menu_main.sh            #   Interactive menus + rule wizard
+│       └── menu_main.sh            #   Interactive menus, rule wizard, expiry monitor
 ├── data/
 │   ├── logs/                       # Per-execution log files
 │   ├── rules/                      # Rule index + state files
