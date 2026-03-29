@@ -37,4 +37,4 @@ Apotropaios (from Greek *apotropaios* — "turning away evil") provides unified 
 
 ## Current Version
 
-**v1.1.5** — See the [Changelog](Changelog) for details.
+**v1.1.10** — See the [Changelog](Changelog) for details.
