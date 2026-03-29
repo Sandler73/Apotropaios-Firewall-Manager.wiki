@@ -40,7 +40,7 @@ Signal traps (EXIT, SIGTERM, SIGINT, SIGHUP, ERR), LIFO cleanup stack, retry wit
 #### validation.sh
 25+ whitelist validators for all user-supplied data types. Returns 0 (valid) or 1 (invalid).
 
-**Public API:** `validate_port()`, `validate_port_range()`, `validate_ipv4()`, `validate_ipv6()`, `validate_ip()`, `validate_cidr()`, `validate_protocol()`, `validate_hostname()`, `validate_interface()`, `validate_file_path()`, `validate_zone()`, `validate_chain()`, `validate_table()`, `validate_ipset_name()`, `validate_rule_id()`, `validate_rule_action()`, `validate_rule_direction()`, `validate_duration_type()`, `validate_ttl()`, `validate_log_level()`, `validate_numeric()`, `validate_description()`, `sanitize_input()`
+**Public API:** `validate_port()`, `validate_port_range()`, `validate_ipv4()`, `validate_ipv6()`, `validate_ip()`, `validate_cidr()`, `validate_protocol()`, `validate_hostname()`, `validate_interface()`, `validate_file_path()`, `validate_zone()`, `validate_chain()`, `validate_table()`, `validate_table_family()`, `validate_ipset_name()`, `validate_rule_id()`, `validate_rule_action()`, `validate_rule_direction()`, `validate_duration_type()`, `validate_ttl()`, `validate_log_level()`, `validate_numeric()`, `validate_description()`, `sanitize_input()`
 
 #### security.sh
 Security controls: UUID generation, SHA-256 checksums, advisory locking, temp file management, sensitive variable scrubbing.
@@ -91,7 +91,7 @@ Package management: `install_firewall(name)`, `update_firewall(name)`, `install_
 ### Layer 5: UI
 
 #### menu_main.sh
-Interactive menus with guided wizards. Includes the rule expiry watcher and system rules audit.
+Interactive menus with guided wizards and background expiry monitoring. Includes `_wizard_read()` cancel-aware input helper (all 29 prompts across 5 backends), `_firewalld_select_zone()` reusable zone picker (nameref), background expiry monitor (`_expiry_monitor_loop`, 30s interval), inline expiry alerts (`_menu_check_expiry_alerts`), the rule expiry watcher, and system rules audit.
 
 ## Global Variable Naming
 
