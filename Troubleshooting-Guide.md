@@ -149,3 +149,31 @@ sudo ./apotropaios.sh --log-level trace detect
    - Bash version (`bash --version`)
    - Full error output
    - Relevant log entries
+
+---
+
+## Recently Resolved Issues
+
+### Rule creation "hangs" after summary (fixed in v1.1.7)
+
+**Symptom:** After completing all 5 steps of the rule wizard, the summary displays but the framework appears to hang. Pressing Enter results in "Rule creation cancelled."
+
+**Cause:** The confirmation prompt (`util_confirm`) wrote to stderr while all wizard prompts wrote to stdout. In the menu context, the stderr prompt was invisible.
+
+**Resolution:** Fixed in v1.1.7. All prompts now use `_wizard_read()` which writes consistently to stdout.
+
+### Firewalld config submenu hangs / "INVALID_ZONE: q" (fixed in v1.1.9)
+
+**Symptom:** Selecting options 4-8 in the firewalld Configuration submenu causes a long hang. Pressing q produces "Error: INVALID_ZONE: q".
+
+**Cause:** The zone selector ran inside `$()` command substitution, creating a subshell where `/dev/tty` reads had I/O issues. Also, cancel keywords were not detected.
+
+**Resolution:** Fixed in v1.1.9. Zone selector rewritten with nameref parameter (no subshell). Cancel keywords (q/quit/cancel/back/b) now supported.
+
+### Temporary rules not auto-deactivated on expiry (fixed in v1.1.10)
+
+**Symptom:** Rule timer counts down but the rule remains active after TTL expires. No warning appears at the 10-minute mark.
+
+**Cause:** The framework only checked for expired rules at startup and on manual trigger (menu option 9). No background monitoring existed.
+
+**Resolution:** Fixed in v1.1.10. A background expiry monitor runs every 30 seconds in interactive mode, auto-deactivating expired rules and displaying proactive terminal alerts at the 10-minute mark.
