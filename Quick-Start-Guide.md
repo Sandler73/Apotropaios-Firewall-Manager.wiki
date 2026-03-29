@@ -28,8 +28,8 @@ sudo make install
 
 ```bash
 # Download the venv package from the latest release
-tar -xzf apotropaios-1.1.5-venv.tar.gz
-cd apotropaios-1.1.5-venv
+tar -xzf apotropaios-1.1.10-venv.tar.gz
+cd apotropaios-1.1.10-venv
 source activate.sh
 # apotropaios is now on PATH — deactivate with: apotropaios_deactivate
 ```
@@ -41,7 +41,7 @@ source activate.sh
 sudo ./apotropaios.sh detect
 
 # Launch the interactive menu
-sudo ./apotropaios.sh
+sudo ./apotropaios.sh --interactive
 ```
 
 ## Create Your First Rule
