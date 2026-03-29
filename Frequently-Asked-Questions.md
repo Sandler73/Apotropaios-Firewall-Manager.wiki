@@ -52,7 +52,7 @@ Every rule created through Apotropaios receives a UUID (Universally Unique Ident
 
 ### How do temporary rules work?
 
-Temporary rules have a TTL (time-to-live) in seconds. When the TTL expires, the rule is automatically deactivated (removed from the firewall but retained in the index with state "expired"). Expiry is checked at framework startup and can be monitored via the Rule Expiry Watcher.
+Temporary rules have a TTL (time-to-live) in seconds. When the TTL expires, the rule is automatically deactivated (removed from the firewall but retained in the index with state "expired"). In interactive mode, a background monitor checks every 30 seconds and auto-deactivates expired rules. Proactive terminal alerts appear when a rule is within 10 minutes of expiring. Expiry is also checked at framework startup and on every main menu iteration.
 
 ### Can I extend a temporary rule's timer?
 
@@ -100,3 +100,19 @@ A compressed tar.gz archive containing the configuration of every installed fire
 ### What are immutable snapshots?
 
 Immutable snapshots are backup archives protected with the Linux `chattr +i` attribute, preventing modification or deletion even by root. They also include SHA-256 checksums for integrity verification. Use these for critical baseline configurations.
+
+### What's the difference between `--interactive` and running with no arguments?
+
+Both launch the interactive menu, but `--interactive` is the preferred, explicit way to enter menu mode. It enforces mutual exclusivity — you cannot combine `--interactive` with CLI commands or `--non-interactive`. Running with no arguments also launches the menu for backward compatibility, but `--interactive` makes the operational intent clear.
+
+### Can I cancel out of the rule creation wizard?
+
+Yes. Type `q`, `quit`, `cancel`, `back`, or `b` (case-insensitive) at any prompt during the 5-step wizard. The wizard exits immediately with "Rule creation cancelled." and no partial rule is created. This works at all 29 prompts across all 5 firewall backends, including the final confirmation step.
+
+### How do I create rules for non-default firewalld zones?
+
+The rule creation wizard presents a dynamic numbered list of all available zones from `firewall-cmd --get-zones`, with the default zone highlighted. Select by number or type the zone name. The firewalld Configuration submenu also provides zone-aware queries for services, rich rules, full config, and runtime vs permanent comparison.
+
+### Does the framework manage rules across all iptables tables?
+
+Yes. The rule wizard lets you select the table (filter/nat/mangle/raw) and chain. The iptables Configuration submenu provides a table selector for viewing rules in any of the 5 tables (filter/nat/mangle/raw/security), plus a full view of all tables at once.
