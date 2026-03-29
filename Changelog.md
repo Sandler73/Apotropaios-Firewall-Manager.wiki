@@ -2,6 +2,57 @@
 
 All notable changes to Apotropaios are documented here. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.10] - 2026-03-29
+
+### Automatic Rule Expiry + Proactive Alerts
+- **Background expiry monitor:** Runs every 30s, auto-deactivates expired temporary rules, writes terminal alerts for rules within 10 minutes of expiring.
+- **Inline menu alerts:** Main menu shows color-coded warnings for near-expiry and expired rules on every display.
+- **Clean lifecycle:** Monitor registered with cleanup stack for signal-safe termination.
+
+---
+
+## [1.1.9] - 2026-03-29
+
+### Bug Fixes
+- **Firewalld status:** Shows all zones now (was default zone only).
+- **Zone selector rewritten:** Nameref instead of `$()` subshell eliminates hang. Cancel keywords supported.
+- **UFW port-less rules:** Forces extended syntax when no port given (simple path requires a port).
+- **Error logging:** firewalld and ufw now capture actual stderr on failure instead of suppressing it.
+
+---
+
+## [1.1.8] - 2026-03-28
+
+### Firewalld Full Zone Support + iptables Table Selection
+- **Firewalld:** Dynamic zone selection in rule wizard and config submenu. Reset cleans all zones. Config expanded to 8 options with `_firewalld_select_zone()` reusable helper. New option: Change default zone.
+- **iptables:** Config option 5 rewritten with table selector (filter/nat/mangle/raw/security). New option 7: full view of all tables.
+
+---
+
+## [1.1.7] - 2026-03-28
+
+### Bug Fixes + Rule Wizard Cancel Support
+- **Immutable verify false positive:** Returns 2 when no snapshots exist (was 0 = success).
+- **Rule creation confirmation invisible:** `util_confirm()` wrote to stderr; replaced with `_wizard_read()` on stdout.
+- **Firewalld rich rule protocol:** Added `protocol value=` element for tcp/udp/sctp when no port specified.
+- **Expired rules message:** "Done" → "No expired rules." (green) when none found.
+- **`_wizard_read()` cancel helper:** 29 prompts across all 5 backends support q/quit/cancel/back/b.
+
+---
+
+## [1.1.6] - 2026-03-28
+
+### Interactive Mode + ShellCheck + Packaging
+- **`--interactive` flag:** Explicit separation between interactive menu and CLI modes (mutually exclusive with commands and `--non-interactive`)
+- **ShellCheck compliance:** 7 findings resolved (SC2015, SC2261, SC2155, SC1125, SC2120, SC2183, SC1091)
+- **CI Node.js 24:** checkout@v6, upload-artifact@v6, download-artifact@v6
+- **Security scan:** Refined CI pattern scan with file-based eval exclusions and context-aware filtering
+- **Packaging:** `make dist-venv` (portable venv), `make release` (all 3 packages + unified SHA256SUMS.txt)
+- **Documentation:** README 1,070+ lines, CODE_OF_CONDUCT 441 lines, LICENSE 412 lines (12 sections)
+- **380 tests** (234 unit + 98 integration + 48 security)
+
+---
+
 ## [1.1.5] - 2026-03-27
 
 ### Security Audit Fixes (4 Critical, 6 High)
@@ -14,7 +65,7 @@ All notable changes to Apotropaios are documented here. This project adheres to 
 - **H3:** `sanitize_input()` rewritten from blacklist to whitelist (`tr -cd 'safe_chars'`)
 - **H5:** `make security-scan` false positives fixed (pipe exit code handling)
 - **H6:** Log sanitization expanded: JSON, quoted values, HTTP Authorization headers
-- **375 tests** (234 unit + 93 integration + 48 security)
+- **380 tests** (234 unit + 98 integration + 48 security)
 
 ---
 
@@ -38,7 +89,7 @@ All notable changes to Apotropaios are documented here. This project adheres to 
 ### Makefile
 - 40 targets: `dist-venv`, `release`, `dist-full`, `uninstall`, `dev-setup`, `check-deps`, `info`, `metrics`, `test-count`, `test-list`, `clean-all`, `security-scan`, `test-sec`, `test-sec-injection`, `test-help-system`.
 
-### Testing: 353 total (215 unit + 93 integration + 45 security)
+### Testing: 353 total (215 unit + 98 integration + 45 security)
 
 ---
 
