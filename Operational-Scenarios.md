@@ -47,7 +47,7 @@ sudo ./apotropaios.sh --backend iptables add-rule \
     --description "Suspicious activity investigation"
 
 # Monitor the timer
-sudo ./apotropaios.sh
+sudo ./apotropaios.sh --interactive
 # Navigate to: Rule Management > Rule expiry watcher
 
 # Extend if investigation takes longer
@@ -60,7 +60,7 @@ sudo ./apotropaios.sh
 
 ```bash
 # Use the interactive wizard for ipset
-sudo ./apotropaios.sh
+sudo ./apotropaios.sh --interactive
 # Rule Management > Create new rule
 # Step 1: Select "ipset"
 # Step 2: direction=inbound, action=drop
@@ -80,14 +80,14 @@ sudo ./apotropaios.sh
 sudo ./apotropaios.sh detect
 
 # View ALL rules across all backends
-sudo ./apotropaios.sh
+sudo ./apotropaios.sh --interactive
 # Rule Management > List existing System rules
 
 # Create backup of current state
 sudo ./apotropaios.sh backup pre-deployment-audit
 
 # Create immutable snapshot (cannot be modified)
-sudo ./apotropaios.sh
+sudo ./apotropaios.sh --interactive
 # Backup & Recovery > Create immutable snapshot
 ```
 
@@ -139,7 +139,7 @@ sudo ./apotropaios.sh --backend nftables add-rule \
     --action accept --description "SSH access"
 
 # Blocklist via ipset (use interactive wizard)
-sudo ./apotropaios.sh
+sudo ./apotropaios.sh --interactive
 # Rule Management > Create new rule > select ipset
 # Configure: set_name=threat-feed, set_type=hash:net
 
