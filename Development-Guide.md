@@ -27,7 +27,7 @@ make test
 1. Create a feature branch from `develop`
 2. Implement changes following coding standards
 3. Run `make lint` — zero ShellCheck warnings required
-4. Run `make test` — all 97+ tests must pass
+4. Run `make test` — all 380 tests must pass
 5. Add tests for new functionality
 6. Update docs, changelog, and `tasks/sync_function.md`
 7. Submit pull request to `develop`
@@ -114,10 +114,20 @@ For functions that modify global state, avoid BATS `run`:
 
 ### Running Tests
 ```bash
-make test              # Lint + all tests
+make test              # Lint + all tests (380 tests)
 make test-unit         # Unit tests only (~2s)
 make test-integration  # Integration tests (~5s)
+make test-sec          # Security/CWE tests
 make lint              # ShellCheck only
+make security-scan     # Static pattern analysis
+```
+
+### Packaging
+```bash
+make dist              # Runtime distribution tarball
+make dist-full         # Full distribution (includes tests, CI, tasks)
+make dist-venv         # Portable venv package (activate.sh + bin/ wrapper)
+make release           # All 3 packages + unified SHA256SUMS.txt
 ```
 
 ## CI/CD Pipeline
