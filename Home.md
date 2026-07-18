@@ -2,11 +2,11 @@
 
 > **Unified, security-focused firewall management for Linux**
 
-Welcome to the Apotropaios wiki. Apotropaios is a zero-dependency bash framework for managing firewall rules across multiple backends and Linux distributions through a single consistent interface.
+Welcome to the Apotrópaios wiki. Apotropaios is a zero-dependency bash framework for managing firewall rules across multiple backends and Linux distributions through a single consistent interface.
 
 ## What is Apotropaios?
 
-Apotropaios (from Greek *apotropaios* — "turning away evil") provides unified management of firewall rules across **firewalld**, **ipset**, **iptables**, **nftables**, and **ufw**. It supports **Ubuntu**, **Kali Linux**, **Debian 12**, **Rocky Linux 9**, **AlmaLinux 9**, and **Arch Linux**.
+Apotropaios (from Greek *ἀποτρόπαιος* — "turning away evil") provides unified management of firewall rules across **firewalld**, **ipset**, **iptables**, **nftables**, and **ufw**. It supports **Ubuntu**, **Kali Linux**, **Debian 12**, **Rocky Linux 9**, **AlmaLinux 9**, and **Arch Linux**.
 
 ## Key Capabilities
 
